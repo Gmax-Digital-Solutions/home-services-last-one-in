@@ -1,0 +1,233 @@
+@import "tailwindcss";
+@import "./water.css" layer(components);
+@import "./parts.css" layer(components);
+
+/* Colors come from src/config/palettes.ts. Sizes and shapes are set here. */
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-ink: var(--c-ink);
+  --color-pale: var(--c-pale);
+  --color-shallow: var(--c-shallow);
+  --color-wade: var(--c-wade);
+  --color-pool: var(--c-pool);
+  --color-deep: var(--c-deep);
+  --color-dusk: var(--c-dusk);
+  --color-bottom: var(--c-bottom);
+  --color-chair: var(--c-chair);
+  --color-alarm: #b3141c;
+  --font-sans: var(--font-body), "Segoe UI", sans-serif;
+  --font-round: var(--font-display), "Arial Rounded MT Bold", sans-serif;
+}
+
+@theme {
+  /* Where the links give way to the Menu button, and where the columns stack. */
+  --breakpoint-nav: 67.5625rem;
+  --breakpoint-wide: 56.3125rem;
+
+  /* Page edges, and the space above and below a section. */
+  --spacing-gutter: clamp(20px, 5vw, 92px);
+  --spacing-gap: clamp(64px, 7vw, 136px);
+  --spacing-gap-s: clamp(48px, 5vw, 96px);
+
+  /* Shout: one short sentence for each photo. */
+  --text-huge: clamp(50px, 7.6vw, 146px);
+  --text-huge--line-height: 0.94;
+  --text-big: clamp(40px, 5vw, 96px);
+  --text-big--line-height: 0.98;
+  --text-mid: clamp(27px, 2.5vw, 46px);
+  --text-mid--line-height: 1.06;
+  /* Say: two lines, then we stop talking. */
+  --text-lead: clamp(19px, 1.6vw, 26px);
+  --text-lead--line-height: 1.42;
+  /* Tell: the facts. */
+  --text-body: 19px;
+  --text-body--line-height: 1.5;
+  --text-fine: 17px;
+  --text-fine--line-height: 1.5;
+
+  --animate-pop: pop 480ms cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(0.35em) rotate(-3deg) scale(0.9);
+    }
+  }
+}
+
+@media (width < 56.3125rem) {
+  :root {
+    --text-huge: min(17.4vw, 128px);
+    --text-big: min(12.6vw, 84px);
+    --text-mid: 29px;
+  }
+}
+
+@layer base {
+  html {
+    background: #ffffff;
+    color: var(--color-ink);
+  }
+  body {
+    position: relative;
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    overflow-x: clip;
+  }
+  p,
+  dd,
+  li {
+    text-wrap: pretty;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 4px solid var(--color-ink);
+    outline-offset: 6px;
+    border-radius: 6px;
+  }
+  .under :focus-visible {
+    outline-color: #ffffff;
+  }
+}
+
+/* Letters you could hold on to. */
+@utility round {
+  font-family: var(--font-round);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+
+/* A button is a float: point at it and it dips. The white bubble keeps it clear of the water. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  padding: 8px 32px;
+  border-radius: 99px;
+  background: var(--color-chair);
+  box-shadow: 0 0 0 5px #ffffff;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.1;
+  transition: transform 350ms cubic-bezier(0.3, 1.7, 0.5, 1);
+  &:hover {
+    transform: translateY(5px) scale(0.985);
+  }
+  &:active {
+    transform: translateY(9px) scale(0.97);
+  }
+  &:focus-visible {
+    outline-offset: 7px;
+    border-radius: 99px;
+  }
+}
+
+@utility pick {
+  min-height: 54px;
+  padding: 8px 19px;
+  border: 3px solid var(--color-ink);
+  border-radius: 99px;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-weight: 700;
+  line-height: 1.1;
+  transition:
+    background-color 200ms,
+    color 200ms;
+  &:hover {
+    background: var(--color-pale);
+  }
+  &[aria-pressed="true"] {
+    background: var(--color-ink);
+    color: #ffffff;
+  }
+  &:focus-visible {
+    border-radius: 99px;
+  }
+}
+
+@utility link {
+  display: inline-block;
+  padding-block: 12px;
+  font-weight: 700;
+  text-decoration: underline 3px;
+  text-underline-offset: 5px;
+  &:hover {
+    text-decoration-thickness: 5px;
+  }
+}
+
+/* A menu link gets a ripple. */
+@utility nav-link {
+  position: relative;
+  padding-block: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 4px;
+    left: 0;
+    height: 10px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='10'%3E%3Cpath d='M0 5q7-7 14 0t14 0' fill='none' stroke='%23000' stroke-width='3'/%3E%3C/svg%3E")
+      0 0 / 28px 10px repeat-x;
+    clip-path: inset(0 100% 0 0);
+    transition: clip-path 350ms ease-out;
+  }
+  &:hover::after,
+  &:focus-visible::after,
+  &[aria-current]::after {
+    clip-path: inset(0);
+  }
+}
+
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 58px;
+  margin-top: 6px;
+  padding: 12px 20px;
+  border: 3px solid var(--color-ink);
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.3;
+  &:focus-visible {
+    outline-color: var(--color-chair);
+    outline-offset: 3px;
+    border-radius: 20px;
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-alarm);
+  }
+}
+
+/* The page stays put behind the open menu. */
+html:has(dialog.menu[open]) {
+  overflow: hidden;
+}
+dialog.menu {
+  max-width: none;
+  max-height: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

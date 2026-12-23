@@ -1,0 +1,319 @@
+/* Everything that makes the page a pool. */
+
+/* Floats: puffy white letters with an ink edge, readable over anything. */
+.float {
+  color: #ffffff;
+  letter-spacing: 0.012em;
+  -webkit-text-stroke: clamp(9px, 1.05vw, 18px) var(--color-ink);
+  paint-order: stroke fill;
+}
+.float i {
+  display: inline-block;
+  font-style: normal;
+  animation:
+    bob 3.6s calc(var(--n) * -0.47s) ease-in-out infinite alternate,
+    plop 1s calc(var(--n) * 38ms + 120ms) backwards;
+}
+@keyframes bob {
+  from {
+    transform: translateY(-0.035em) rotate(-1.6deg);
+  }
+  to {
+    transform: translateY(0.055em) rotate(1.6deg);
+  }
+}
+/* Dropped in from above. It goes under, then pops back up. */
+@keyframes plop {
+  from {
+    opacity: 0;
+    translate: 0 -1.1em;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  42% {
+    opacity: 1;
+    translate: 0 0.32em;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  74% {
+    translate: 0 -0.09em;
+    animation-timing-function: ease-in-out;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+@media (width < 56.3125rem) {
+  .float {
+    -webkit-text-stroke-width: 10px;
+  }
+}
+
+/* The surface. */
+.wave {
+  position: absolute;
+  left: 0;
+  display: block;
+  width: 200%;
+  height: 34px;
+  animation: slide 9s linear infinite;
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Light on the pool floor. Two copies of one pattern slide past each other, and where both
+   are bright you see a line. */
+.sun {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  mix-blend-mode: screen;
+  opacity: var(--light, 0.5);
+  pointer-events: none;
+  transition: opacity 600ms;
+  mask: linear-gradient(transparent, #000 120px, #000 calc(100% - 120px), transparent);
+}
+.sun i {
+  position: absolute;
+  inset: -640px;
+  background: url("/water/light.jpg") 0 0 / 640px 640px;
+  animation: drift-a 26s linear infinite;
+}
+.sun i + i {
+  mix-blend-mode: darken;
+  animation: drift-b 31s linear infinite;
+}
+@keyframes drift-a {
+  to {
+    transform: translate(640px, 640px);
+  }
+}
+@keyframes drift-b {
+  from {
+    transform: translate(180px, 90px);
+  }
+  to {
+    transform: translate(-460px, 730px);
+  }
+}
+/* Nobody's looking, so nothing moves. */
+.sun[data-away] {
+  visibility: hidden;
+}
+.sun[data-away] i {
+  animation-play-state: paused;
+}
+
+/* Rings, wherever the pointer touches the water. */
+.ring {
+  position: absolute;
+  z-index: 6;
+  width: 150px;
+  height: 62px;
+  margin: -31px 0 0 -75px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Depth tiles, as on the edge of a real pool. */
+.depth {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 3px;
+  color: var(--color-ink);
+  font-family: var(--font-round);
+  line-height: 1;
+}
+.depth [aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: clamp(50px, 4.9vw, 86px);
+  aspect-ratio: 1;
+  background: #ffffff;
+  font-weight: 400;
+  font-size: clamp(33px, 3.3vw, 58px);
+}
+.depth span[aria-hidden] {
+  font-size: clamp(19px, 1.9vw, 33px);
+}
+
+/* The row of tile that runs around a pool at the waterline. */
+.tiles {
+  --t: clamp(22px, 2vw, 36px);
+  height: var(--t);
+  background:
+    linear-gradient(90deg, #ffffff 3px, transparent 3px) 0 0 / var(--t) 100%,
+    linear-gradient(#ffffff 3px, transparent 3px) 0 0 / 100% var(--t),
+    linear-gradient(
+        90deg,
+        var(--color-deep) 0 25%,
+        var(--color-pool) 25% 50%,
+        var(--color-bottom) 50% 75%,
+        var(--color-shallow) 75%
+      )
+      0 0 / calc(var(--t) * 4) 100%;
+}
+
+/* What's in the water before we get there. */
+.scum {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 18% 78%, rgba(20, 62, 12, 0.75), transparent 70%),
+    radial-gradient(48% 60% at 88% 12%, rgba(24, 70, 14, 0.7), transparent 70%),
+    radial-gradient(30% 34% at 52% 46%, rgba(158, 186, 62, 0.42), transparent 72%),
+    radial-gradient(36% 26% at 6% 10%, rgba(170, 196, 70, 0.34), transparent 70%);
+  transition: opacity 600ms;
+}
+
+/* The first screen: the page's own water comes up over the photo and halfway up the headline. */
+.surface {
+  position: relative;
+  overflow-x: clip;
+  margin-top: -78px;
+  padding-top: 1px;
+}
+.surface-water {
+  position: absolute;
+  inset: 46px 0 0;
+  overflow: hidden;
+  background: linear-gradient(var(--color-shallow) 30%, var(--color-wade));
+}
+.waterline {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--text-huge) * 0.62);
+  right: 0;
+  left: 0;
+  height: calc(var(--text-huge) * 1.5);
+  overflow: hidden;
+  opacity: 0.4;
+  pointer-events: none;
+  mask: linear-gradient(#000 70%, transparent);
+}
+.waterline::after {
+  content: "";
+  position: absolute;
+  inset: 33px 0 0;
+  background: var(--color-shallow);
+}
+@media (width < 56.3125rem) {
+  .waterline {
+    height: calc(var(--text-huge) * 2.4);
+  }
+}
+
+/* A life ring, for sliders and for the booking pool. */
+.buoy {
+  --hole: 9px;
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  background: repeating-conic-gradient(#d6232b 0 12.5%, #ffffff 0 25%);
+  mask: radial-gradient(circle, transparent var(--hole), #000 calc(var(--hole) + 1px));
+}
+
+/* A slider. A real range input lies over the drawing, invisible, so it works with a finger,
+   a mouse, the arrow keys and a screen reader. */
+.swim {
+  position: relative;
+  height: 62px;
+}
+.swim input {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -8px;
+  width: calc(100% + 16px);
+  height: 60px;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.swim input:active {
+  cursor: grabbing;
+}
+.swim input::-webkit-slider-thumb {
+  appearance: none;
+  width: 60px;
+  height: 60px;
+}
+.swim input::-moz-range-thumb {
+  width: 60px;
+  height: 60px;
+  border: 0;
+}
+.swim .lane {
+  position: absolute;
+  top: 24px;
+  right: 0;
+  left: 0;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-pale) 88%, var(--color-ink));
+}
+.swim .lane i {
+  position: absolute;
+  inset: 0;
+  background: var(--color-pool);
+  transform: scaleX(var(--at));
+  transform-origin: left;
+  transition: transform 300ms ease-out;
+}
+.swim .buoy {
+  position: absolute;
+  top: 3px;
+  left: calc(var(--at) * (100% - 54px));
+  width: 54px;
+  height: 54px;
+  transition: left 300ms ease-out;
+}
+.swim input:focus-visible ~ .lane {
+  outline: 4px solid var(--color-ink);
+  outline-offset: 8px;
+}
+
+/* As the page scrolls, headings come up from under the surface and photos settle a little.
+   Browsers without scroll-driven animation show both where they end up. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 130%;
+    }
+    .settle > img {
+      animation: settle linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(64px) rotate(-2.2deg);
+  }
+  70% {
+    transform: translateY(-7px) rotate(0.5deg);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(1.09) translateY(-2.6%);
+  }
+  to {
+    transform: scale(1.09) translateY(2.6%);
+  }
+}

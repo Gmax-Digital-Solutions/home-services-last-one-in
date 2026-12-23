@@ -1,0 +1,254 @@
+/* The colored strap of the lawn chair above the footer, a touch brighter than the buttons. */
+.strap {
+  fill: var(--color-chair);
+  fill: oklch(from var(--color-chair) calc(l + 0.06) calc(c * 1.1) h);
+}
+
+/* The crew at the edge of the pool. `--ball` is how big their pictures are. */
+.stage {
+  --ball: clamp(74px, 14vw, 240px);
+  position: relative;
+  height: clamp(430px, 40vw, 700px);
+  overflow-x: clip;
+  clip-path: inset(-300px 0 0);
+}
+.stage-sea {
+  position: absolute;
+  inset: 52% 0 0;
+  background: linear-gradient(var(--color-shallow), var(--color-wade));
+}
+.stage-edge {
+  position: absolute;
+  top: calc(52% - 16px);
+  right: 0;
+  left: 0;
+  height: 20px;
+  background: var(--color-ink);
+}
+.divers {
+  position: absolute;
+  z-index: 2;
+  top: calc(52% - 14px - var(--ball));
+  right: var(--spacing-gutter);
+  left: var(--spacing-gutter);
+  display: flex;
+  justify-content: space-around;
+}
+.diver {
+  position: relative;
+  width: var(--ball);
+}
+.ball {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: var(--ball);
+  height: var(--ball);
+  overflow: hidden;
+  border: clamp(4px, 0.6vw, 9px) solid #ffffff;
+  border-radius: 50%;
+  outline: 4px solid var(--color-ink);
+  background: #ffffff;
+}
+.ball:focus-visible {
+  outline: 4px solid var(--color-ink);
+  outline-offset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 9px var(--color-chair);
+}
+.diver[data-in] .ball {
+  translate: 0 calc(var(--ball) * 0.86);
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+@keyframes sway {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+.diver-name {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  translate: -50% 0;
+  font-weight: 700;
+  transition: opacity 200ms;
+}
+.diver[data-in] .diver-name {
+  opacity: 0;
+}
+.score {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--ball) * 0.12);
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.12em 0.34em;
+  border: 4px solid var(--color-ink);
+  border-radius: 12px;
+  background: #ffffff;
+  font: 400 clamp(26px, 3.6vw, 64px) / 1 var(--font-round);
+  opacity: 0;
+  scale: 0.4;
+  transition:
+    opacity 300ms,
+    scale 450ms cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+.diver[data-in] .score {
+  opacity: 1;
+  scale: 1;
+}
+/* The water in front of them. */
+.stage-front {
+  position: absolute;
+  z-index: 3;
+  inset: calc(52% + var(--ball) * 0.42) 0 0;
+  opacity: 0.62;
+  pointer-events: none;
+}
+.stage-front::after {
+  content: "";
+  position: absolute;
+  inset: 33px 0 0;
+  background: var(--color-wade);
+}
+.stage-call {
+  position: absolute;
+  z-index: 4;
+  right: var(--spacing-gutter);
+  bottom: 18px;
+  left: var(--spacing-gutter);
+  text-align: center;
+}
+@media (width < 40.0625rem) {
+  .stage {
+    height: 400px;
+  }
+  .divers {
+    right: 10px;
+    left: 10px;
+  }
+}
+
+/* A round window onto the pool floor. */
+.port {
+  position: relative;
+  width: clamp(240px, 29vw, 470px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 12px solid #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--color-ink);
+}
+.port img {
+  position: absolute;
+  top: -101%;
+  left: -55%;
+  width: 300%;
+  max-width: none;
+}
+.port div {
+  position: absolute;
+  inset: 0;
+}
+@media (width < 56.3125rem) {
+  .port {
+    width: min(74vw, 340px);
+  }
+}
+
+/* The pool on the booking page. `--up` runs from 0 to 1 as people answer. */
+.fill {
+  position: relative;
+  height: clamp(460px, 42vw, 680px);
+  overflow: hidden;
+  border: 12px solid #ffffff;
+  border-radius: 44px;
+  box-shadow: 0 0 0 4px var(--color-ink);
+  background: color-mix(in srgb, var(--color-pale) 45%, #ffffff);
+}
+.level {
+  position: absolute;
+  inset: 0;
+  transform: translateY(calc(96% - var(--up) * 86%));
+  transition: transform 1s cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+.level .wave {
+  z-index: 3;
+  top: -33px;
+}
+.level-water {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 -40px;
+  background: linear-gradient(var(--color-shallow), var(--color-pool));
+}
+.level .buoy {
+  --hole: 24px;
+  position: absolute;
+  z-index: 4;
+  top: -66px;
+  left: 50%;
+  width: 112px;
+  height: 112px;
+  border-width: 4px;
+  animation: loll 3s ease-in-out infinite alternate;
+}
+@keyframes loll {
+  from {
+    rotate: -9deg;
+    translate: 0 -3px;
+  }
+  to {
+    rotate: 8deg;
+    translate: 0 5px;
+  }
+}
+/* The bit of water in front of the ring. */
+.level-front {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  height: 64px;
+  background: var(--color-shallow);
+  opacity: 0.72;
+}
+.fill-marks {
+  position: absolute;
+  z-index: 4;
+  inset: 9% 0 12% auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font: 400 26px / 1 var(--font-round);
+}
+.fill-marks b {
+  padding: 8px 12px;
+  background: #ffffff;
+  font-weight: 400;
+}
+/* On a phone it's a strip that stays at the top of the screen. */
+@media (width < 56.3125rem) {
+  .fill {
+    height: 104px;
+    border-width: 6px;
+    border-radius: 26px;
+  }
+  .fill-marks {
+    display: none;
+  }
+  .level {
+    transform: translateY(calc(88% - var(--up) * 50%));
+  }
+  .level .buoy {
+    scale: 0.5;
+  }
+  .level-front {
+    height: 40px;
+  }
+  [data-question] {
+    scroll-margin-top: 140px;
+  }
+}
