@@ -17,7 +17,7 @@ export function Months() {
   const at = chosen ?? (today ? monthOf(today) : JULY);
   const [month, thing, note] = months[at];
   return (
-    <Question image="leaves" title={title} answer={thing}>
+    <Question first image="leaves" title={title} answer={thing}>
       <p className="round text-mid">{month}</p>
       <p className="mt-1.5 min-h-[4.5em]">{note}</p>
       <div className="mt-3.5">

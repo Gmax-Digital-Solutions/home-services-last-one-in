@@ -39,6 +39,7 @@ export function Port({ from, to }: { from: string; to: string }) {
         alt=""
         width={2200}
         height={1467}
+        loading={from === to ? "eager" : undefined}
         sizes="(width < 901px) 220vw, 88vw"
       />
       <div ref={murk} style={{ backgroundColor: to }} />

@@ -7,6 +7,7 @@ export function Question({
   title,
   answer,
   water,
+  first,
   children,
 }: {
   image: ImageKey;
@@ -14,12 +15,20 @@ export function Question({
   answer: string;
   /** What's between you and the photo. */
   water?: React.ReactNode;
+  /** Near the top of its page, so the photo loads straight away. */
+  first?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <section data-wet="" className="relative bg-pool">
       <div className="absolute inset-0 overflow-clip">
-        <Photo image={image} still sizes="(width < 901px) 230vw, 100vw" className="h-full" />
+        <Photo
+          image={image}
+          still
+          preload={first}
+          sizes="(width < 901px) 230vw, 100vw"
+          className="h-full"
+        />
         {water}
       </div>
       <div className="relative flex min-h-[clamp(700px,62vw,1040px)] flex-wrap items-end justify-between gap-8 px-gutter py-[clamp(44px,5vw,90px)]">
