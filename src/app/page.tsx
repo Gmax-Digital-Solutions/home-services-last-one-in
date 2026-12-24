@@ -83,7 +83,7 @@ export default function Home() {
               {visit.jobs.map(([job, text]) => (
                 <li
                   key={job}
-                  className="grid items-baseline gap-x-5 gap-y-0.5 py-[11px] wide:grid-cols-[minmax(0,5.2em)_minmax(0,1fr)]"
+                  className="grid items-baseline gap-x-5 gap-y-0.5 py-[11px] wide:grid-cols-[clamp(5.2em,8.6vw,158px)_minmax(0,1fr)]"
                 >
                   <span className="round text-mid">{job}</span>
                   <span>{text}</span>
