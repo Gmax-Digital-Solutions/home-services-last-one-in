@@ -40,6 +40,7 @@ export function Swim() {
 
   return (
     <Question
+      id="swim"
       image="poolFloor"
       title={home.swim.title}
       answer={verdict}

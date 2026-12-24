@@ -3,6 +3,7 @@ import { Photo } from "./photo";
 
 /** A big photo of water that answers a question, with a card of controls. `answer` pops when it changes. */
 export function Question({
+  id,
   image,
   title,
   answer,
@@ -10,6 +11,8 @@ export function Question({
   first,
   children,
 }: {
+  /** For links straight to it. */
+  id?: string;
   image: ImageKey;
   title: string;
   answer: string;
@@ -20,7 +23,7 @@ export function Question({
   children: React.ReactNode;
 }) {
   return (
-    <section data-wet="" className="relative bg-pool">
+    <section id={id} data-wet="" className="relative bg-pool">
       <div className="absolute inset-0 overflow-clip">
         <Photo
           image={image}
